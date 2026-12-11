@@ -1,0 +1,266 @@
+/* Hero Section */
+.hero {
+  padding: 4rem 0 5rem;
+  border-bottom: 1.5px solid var(--border-ink);
+}
+
+.hero__grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 3.5rem;
+  align-items: center;
+}
+
+.hero__title {
+  margin-top: 0.85rem;
+}
+
+.hero__accent-word {
+  color: var(--accent);
+  font-style: italic;
+  position: relative;
+  display: inline-block;
+}
+
+.hero__lead {
+  margin-top: 1.5rem;
+  max-width: 48ch;
+}
+
+.hero__cta-row {
+  margin-top: 2rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.hero__chips {
+  margin-top: 2.25rem;
+  padding-top: 1.5rem;
+  border-top: 1px dashed var(--border-ink);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  list-style: none;
+  padding-left: 0;
+}
+
+.hero__chip {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  padding: 0.45rem 0.9rem;
+  border: 1.5px solid var(--border-ink);
+  border-radius: var(--radius-pill);
+  background: var(--bg-surface);
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.hero__chip:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  transform: translateY(-2px);
+}
+
+.hero__sketch-stage {
+  position: relative;
+  background: var(--bg-surface);
+  border: 1.5px solid var(--ink);
+  border-radius: var(--radius-sketch);
+  padding: 2.5rem 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.hero__jar-img {
+  width: 260px;
+  max-width: 100%;
+  height: auto;
+}
+
+.hero__annotations {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem;
+  padding-top: 1rem;
+  border-top: 1px dashed var(--border-ink);
+}
+
+.hero__note-item {
+  font-family: var(--font-hand);
+  font-size: 1.35rem;
+  line-height: 1.2;
+}
+
+.hero__note-num {
+  color: var(--accent);
+  margin-right: 0.25rem;
+}
+
+@media (max-width: 960px) {
+  .hero__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Tabs, Pills & Filter Bars */
+.pill-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-bottom: 2rem;
+}
+
+.pill-btn {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  padding: 0.5rem 1.05rem;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid var(--border-ink);
+  background: var(--bg-surface);
+  color: var(--ink);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.pill-btn:hover {
+  border-color: var(--ink);
+}
+
+.pill-btn.active {
+  background: var(--ink);
+  color: var(--bg-paper);
+  border-color: var(--ink);
+}
+
+/* Search Input */
+.sketch-input, .sketch-select, .sketch-textarea {
+  width: 100%;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  padding: 0.85rem 1.1rem;
+  border: 1.5px solid var(--ink);
+  border-radius: 12px;
+  background: var(--bg-surface);
+  color: var(--ink);
+  outline: none;
+}
+
+.sketch-input:focus, .sketch-select:focus, .sketch-textarea:focus {
+  border-color: var(--accent);
+}
+
+/* Journey Interactive Spread */
+.journey-spread {
+  display: grid;
+  grid-template-columns: 0.95fr 1.05fr;
+  gap: 2rem;
+  align-items: start;
+}
+
+@media (max-width: 900px) {
+  .journey-spread { grid-template-columns: 1fr; }
+}
+
+.recipe-row {
+  margin-bottom: 0.7rem;
+}
+
+.recipe-row__head {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.9rem;
+  margin-bottom: 0.25rem;
+}
+
+.recipe-bar {
+  height: 7px;
+  border-radius: 99px;
+  background: var(--bg-tint);
+  border: 1px solid var(--border-ink);
+  overflow: hidden;
+}
+
+.recipe-bar__fill {
+  height: 100%;
+  background: var(--accent);
+  transition: width 0.5s ease;
+}
+
+/* Article Body */
+.article-prose {
+  max-width: 68ch;
+  display: flex;
+  flex-direction: column;
+  gap: 1.35rem;
+}
+
+.article-prose h2 {
+  font-size: 1.85rem;
+  margin-top: 1.5rem;
+}
+
+.article-prose blockquote {
+  margin: 1rem 0;
+  padding: 1.25rem 1.5rem;
+  border-left: 3px solid var(--accent);
+  background: var(--bg-surface);
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.45rem;
+  line-height: 1.35;
+  color: var(--ink);
+}
+
+.article-prose ul {
+  margin: 0;
+  padding-left: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+/* FAQ Accordion */
+.faq-item {
+  border: 1.5px solid var(--border-ink);
+  border-radius: 14px;
+  padding: 1.15rem 1.35rem;
+  background: var(--bg-surface);
+  margin-bottom: 0.85rem;
+}
+
+.faq-item summary {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 700;
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.faq-item p {
+  margin-top: 0.85rem;
+  padding-top: 0.85rem;
+  border-top: 1px dashed var(--border-ink);
+}
+
+/* Form Layout */
+.form-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.form-label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink);
+  margin-bottom: 0.45rem;
+}
