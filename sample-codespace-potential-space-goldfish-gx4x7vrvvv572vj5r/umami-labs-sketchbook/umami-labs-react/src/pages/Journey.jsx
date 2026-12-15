@@ -5,7 +5,7 @@ import { useContent } from '../content/store';
 
 const pad = (n) => String(n).padStart(2, '0');
 
-export default function Journey() {
+export default function Journey({ embedded = false }) {
   const { page, stages, products } = useContent().journey;
   const [productIndex, setProductIndex] = useState(0);
   const [stageIndex, setStageIndex] = useState(0);
@@ -16,9 +16,9 @@ export default function Journey() {
 
   return (
     <>
-      <PageHeader label={page.label} title={page.title} intro={page.intro} />
+      {!embedded && <PageHeader label={page.label} title={page.title} intro={page.intro} />}
 
-      <section className="section">
+      <section className="section" id="journey">
         <div className="container">
           <div className="pill-bar" role="tablist" aria-label="Illustrative Products">
             {products.map((p, idx) => (
