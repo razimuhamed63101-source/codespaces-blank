@@ -31,8 +31,7 @@ export const defaults = {
     mobileCtaLabel: 'Start a Project →',
     nav: [
       { label: 'Services', to: '/services' },
-      { label: 'Our Approach', to: '/approach' },
-      { label: 'Journey', to: '/journey' },
+      { label: 'Approach & Journey', to: '/approach' },
       { label: 'Industries', to: '/industries' },
       { label: 'Manufacturing', to: '/manufacturing' },
       { label: 'Marketing', to: '/marketing' },
@@ -199,8 +198,8 @@ export const defaults = {
   approach: {
     page: {
       label: 'Our Approach',
-      title: 'Designed in the Lab. Built for Production.',
-      intro: 'A food product has to work for taste, safety, cost and scale at the same time. Our approach is simple: consider all of them together, from the beginning.',
+      title: 'From Idea to Shelf.',
+      intro: 'Our approach connects formulation, compliance, manufacturing and launch. Explore each stage of the product journey below.',
     },
     principlesTitle: { eyebrow: 'Four Working Principles', title: 'How Every Project Starts' },
     principles: [
