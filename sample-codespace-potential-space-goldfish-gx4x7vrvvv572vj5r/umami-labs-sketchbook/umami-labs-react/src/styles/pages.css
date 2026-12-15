@@ -315,3 +315,8 @@
   .home-roadmap__detail,.home-next__inner { flex-direction:column; align-items:flex-start; }
   .home-roadmap__detail { padding:1.35rem; }
 }
+
+
+/* Shorter opening experience: retain the existing jar animation without a 3.4-screen scroll. */
+.hero { height: 175vh; }
+@media (max-width:680px) { .hero { height: 145vh; } }
