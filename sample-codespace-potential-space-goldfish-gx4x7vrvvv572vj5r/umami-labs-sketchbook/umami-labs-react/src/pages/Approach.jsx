@@ -12,7 +12,7 @@ export default function Approach() {
   const { approach: a, launchPackage: lp } = useContent();
   return (
     <>
-      <PageHeader label="Approach & Journey" title={a.page.title} intro={a.page.intro} />
+      <PageHeader label="Our Process" title={a.page.title} intro={a.page.intro} />
       <section className="section" style={{paddingBlock:'3rem'}}>
         <div className="container">
           <SectionTitle eyebrow={a.principlesTitle.eyebrow} title={a.principlesTitle.title} />

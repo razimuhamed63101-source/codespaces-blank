@@ -7,7 +7,7 @@ export default function Footer() {
   const list = (items = []) =>
     items.filter(item => item.to !== '/journey').map((item, i) => (
       <li key={`${item.to}-${i}`}>
-        <SmartLink to={item.to}>{item.to === '/approach' ? 'Approach & Journey' : item.label}</SmartLink>
+        <SmartLink to={item.to}>{item.to === '/approach' ? 'Our Process' : item.label}</SmartLink>
       </li>
     ));
   return (

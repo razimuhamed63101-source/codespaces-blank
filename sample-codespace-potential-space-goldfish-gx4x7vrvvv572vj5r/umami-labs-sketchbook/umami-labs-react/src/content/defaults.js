@@ -31,7 +31,7 @@ export const defaults = {
     mobileCtaLabel: 'Start a Project →',
     nav: [
       { label: 'Services', to: '/services' },
-      { label: 'Approach & Journey', to: '/approach' },
+      { label: 'Our Process', to: '/approach' },
       { label: 'Industries', to: '/industries' },
       { label: 'Manufacturing', to: '/manufacturing' },
       { label: 'Marketing', to: '/marketing' },
