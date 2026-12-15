@@ -344,3 +344,8 @@ p {
   .hero__title { font-size: clamp(2rem, 8vw, 2.8rem); }
 }
 @media (prefers-reduced-motion: reduce) { .jar-hint { display: none; } }
+
+/* Explicit word gaps: preserve animated letters and blur timing without collapsed spaces. */
+.split__word + .split__word, .blurtext > span + span { margin-inline-start: .30em; }
+.split__word, .blurtext > span { white-space: nowrap; }
+.hero__accent-word { margin-inline: .08em; }
