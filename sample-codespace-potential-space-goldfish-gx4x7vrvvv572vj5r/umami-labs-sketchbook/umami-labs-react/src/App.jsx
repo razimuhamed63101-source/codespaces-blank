@@ -9,7 +9,6 @@ import Home from './pages/Home';
 import Services from './pages/Services';
 import ServiceDetail from './pages/ServiceDetail';
 import Approach from './pages/Approach';
-import Journey from './pages/Journey';
 import Industries from './pages/Industries';
 import Manufacturing from './pages/Manufacturing';
 import Marketing from './pages/Marketing';
@@ -48,7 +47,7 @@ export default function App() {
           <Route path="/services" element={<Services />} />
           <Route path="/services/:slug" element={<ServiceDetail />} />
           <Route path="/approach" element={<Approach />} />
-          <Route path="/journey" element={<Journey />} />
+          <Route path="/journey" element={<Navigate to="/approach" replace />} />
           <Route path="/industries" element={<Industries />} />
           <Route path="/manufacturing" element={<Manufacturing />} />
           <Route path="/marketing" element={<Marketing />} />
