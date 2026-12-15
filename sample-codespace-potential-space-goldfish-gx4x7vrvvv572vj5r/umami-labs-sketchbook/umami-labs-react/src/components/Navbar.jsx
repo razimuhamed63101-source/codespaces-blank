@@ -5,7 +5,7 @@ import { useContent } from '../content/store';
 
 export default function Navbar() {
   const c = useContent();
-  const NAV_ITEMS = c.site.nav;
+  const NAV_ITEMS = c.site.nav.filter(item => item.to !== '/journey').map(item => item.to === '/approach' ? { ...item, label: 'Approach & Journey' } : item);
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   useEffect(() => {
