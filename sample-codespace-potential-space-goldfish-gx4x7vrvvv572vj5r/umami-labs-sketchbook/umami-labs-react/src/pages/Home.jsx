@@ -4,7 +4,7 @@ import SectionTitle from '../components/SectionTitle';
 import Reveal from '../components/Reveal';
 import SmartLink from '../components/SmartLink';
 import { CountUp } from '../components/fx';
-import { useContent } from '../content/store';
+import { useContent, getArticles } from '../content/store';
 
 export default function Home() {
   const c = useContent();
@@ -15,9 +15,10 @@ export default function Home() {
   const clients = (h.clients || []).filter((client) => client.published !== false && client.name);
   const team = (h.team || []).filter((person) => person.published !== false && person.name);
   const metrics = [
-    [c.services.categories.length + c.services.featureServices.length, h.stats?.services || 'Service disciplines'],
+    [c.services.categories.length, h.stats?.services || 'Service disciplines'],
     [h.pillars.length, h.stats?.pillars || 'Core pillars'],
     [c.industries.list.length, h.stats?.industries || 'Industry categories'],
+    [getArticles(c).length, h.stats?.articles || 'Practical insights'],
   ];
 
   return (
