@@ -1,40 +1,35 @@
+import { useState } from 'react';
 import Hero from '../components/Hero';
 import SectionTitle from '../components/SectionTitle';
-import Card from '../components/Card';
-import DoodleDivider from '../components/DoodleDivider';
 import Reveal from '../components/Reveal';
 import SmartLink from '../components/SmartLink';
 import { CountUp } from '../components/fx';
-import { useContent, getArticles, fill } from '../content/store';
+import { useContent } from '../content/store';
 
 export default function Home() {
   const c = useContent();
   const h = c.home;
-  const categories = c.services.categories;
-  const allServices = categories.length + c.services.featureServices.length;
-  const industries = c.industries.list;
-  const articles = getArticles(c);
-
-  const ss = h.servicesSection;
-  const is = h.industriesSection;
-  const ins = h.insightsSection;
-  const ps = h.pillarsSection;
+  const [selectedStage, setSelectedStage] = useState(0);
+  const stages = h.roadmapSection?.stages || [];
+  const active = stages[Math.min(selectedStage, Math.max(stages.length - 1, 0))];
+  const clients = (h.clients || []).filter((client) => client.published !== false && client.name);
+  const team = (h.team || []).filter((person) => person.published !== false && person.name);
+  const metrics = [
+    [c.services.categories.length + c.services.featureServices.length, h.stats?.services || 'Service disciplines'],
+    [h.pillars.length, h.stats?.pillars || 'Core pillars'],
+    [c.industries.list.length, h.stats?.industries || 'Industry categories'],
+  ];
 
   return (
     <>
       <Hero />
 
       {h.stats?.show !== false && (
-        <section className="statstrip" aria-label={`${c.site.name} at a glance`}>
-          <div className="container statstrip__grid">
-            {[
-              [categories.length, h.stats.services],
-              [h.pillars.length, h.stats.pillars],
-              [industries.length, h.stats.industries],
-              [articles.length, h.stats.articles],
-            ].map(([n, label], i) => (
-              <div className="stat" key={i}>
-                <strong><CountUp to={n} /></strong>
+        <section className="home-impact" aria-label="Our expertise at a glance">
+          <div className="container home-impact__grid">
+            {metrics.map(([number, label]) => (
+              <div className="home-impact__metric" key={label}>
+                <strong><CountUp to={number} /></strong>
                 <span>{label}</span>
               </div>
             ))}
@@ -42,111 +37,126 @@ export default function Home() {
         </section>
       )}
 
-      {/* Four pillars */}
-      <section className="section">
+      <section className="section home-focus">
         <div className="container">
-          <SectionTitle eyebrow={ps.eyebrow} title={ps.title} intro={ps.intro} />
-          <div className="grid-4">
-            {h.pillars.map((p, idx) => (
-              <Reveal key={idx} delay={idx * 70}>
-                <Card badge={p.n} icon={p.icon} title={p.title} description={p.description} items={p.items} linkTo={p.to} linkLabel="View More" />
+          <SectionTitle
+            eyebrow={h.pillarsSection.eyebrow}
+            title={h.pillarsSection.title}
+            intro="From the first recipe to market launch, four connected disciplines guide every decision."
+          />
+          <div className="home-focus__grid">
+            {h.pillars.map((pillar, i) => (
+              <Reveal key={pillar.n || i} delay={i * 60}>
+                <SmartLink to={pillar.to} className="home-focus__item">
+                  <span className="home-focus__number">{pillar.n || String(i + 1).padStart(2, '0')}</span>
+                  <h3>{pillar.title}</h3>
+                  <p>{pillar.description}</p>
+                  <span className="home-focus__link">Explore discipline <span aria-hidden="true">↗</span></span>
+                </SmartLink>
               </Reveal>
             ))}
           </div>
-          <Reveal className="mt-note" delay={120}>
-            <div style={{ marginTop: '2.25rem', display: 'flex', flexWrap: 'wrap', gap: '1.25rem', alignItems: 'center' }}>
-              {ps.note && <span className="hand-note">{ps.note}</span>}
-              {ps.linkLabel && <SmartLink to={ps.linkTo} className="text-link">{ps.linkLabel}</SmartLink>}
-            </div>
-          </Reveal>
+          <SmartLink to="/services" className="text-link home-focus__more">Explore all services →</SmartLink>
         </div>
       </section>
 
-      <DoodleDivider />
-
-      {/* Services preview */}
-      <section className="section">
-        <div className="container">
-          <SectionTitle eyebrow={fill(ss.eyebrow, { count: allServices })} title={fill(ss.title, { count: allServices })} intro={ss.intro} />
-          <div className="grid-3">
-            {categories.slice(0, Number(ss.featuredCount) || 3).map((svc, idx) => (
-              <Reveal key={svc.slug || idx} delay={idx * 70}>
-                <Card badge={svc.n} title={svc.title} description={svc.summary} linkTo={`/services/${svc.slug}`} linkLabel={ss.cardLinkLabel} />
-              </Reveal>
-            ))}
-          </div>
-          {ss.buttonLabel && (
-            <div style={{ marginTop: '2.25rem' }}>
-              <SmartLink to="/services" className="btn btn--outline">{fill(ss.buttonLabel, { count: allServices })}</SmartLink>
+      {stages.length > 0 && (
+        <section className="section section--tint home-roadmap">
+          <div className="container">
+            <SectionTitle
+              eyebrow={h.roadmapSection.eyebrow}
+              title={h.roadmapSection.title}
+              intro={h.roadmapSection.intro}
+            />
+            <div className="home-roadmap__steps" role="group" aria-label="Explore project stages">
+              {stages.map((stage, idx) => (
+                <button
+                  type="button"
+                  key={idx}
+                  className={`home-roadmap__step ${selectedStage === idx ? 'is-active' : ''}`}
+                  onClick={() => setSelectedStage(idx)}
+                  aria-pressed={selectedStage === idx}
+                >
+                  <span>{String(idx + 1).padStart(2, '0')}</span>
+                  {stage.title}
+                </button>
+              ))}
             </div>
-          )}
-        </div>
-      </section>
-
-      {/* Tools */}
-      {h.tools.length > 0 && (
-        <section className="section section--tint">
-          <div className="container grid-2">
-            {h.tools.map((t, idx) => (
-              <Reveal key={idx} delay={idx * 90}>
-                <Card badge={t.badge} icon={t.icon} title={t.title} description={t.description} linkTo={t.to} linkLabel={t.linkLabel} />
-              </Reveal>
-            ))}
+            {active && (
+              <div className="home-roadmap__detail" aria-live="polite">
+                <div>
+                  <p className="eyebrow">Stage {String(selectedStage + 1).padStart(2, '0')}</p>
+                  <h3>{active.title}</h3>
+                  <p>{active.detail}</p>
+                </div>
+                {active.to && <SmartLink to={active.to} className="btn btn--outline">Explore this stage →</SmartLink>}
+              </div>
+            )}
+            <div className="home-roadmap__links">
+              <SmartLink to={h.roadmapSection.ctaTo || '/journey'} className="text-link">{h.roadmapSection.ctaLabel || 'Explore the full journey'} →</SmartLink>
+              <SmartLink to="/navigator" className="text-link">Find your next step →</SmartLink>
+            </div>
           </div>
         </section>
       )}
 
-      {/* Industries preview */}
-      <section className="section">
+      <section className="section home-clients">
         <div className="container">
-          <SectionTitle eyebrow={fill(is.eyebrow, { count: industries.length })} title={fill(is.title, { count: industries.length })} intro={is.intro} />
-          <div className="grid-4">
-            {industries.slice(0, Number(is.featuredCount) || 4).map((ind, idx) => (
-              <Reveal key={idx} delay={idx * 60}>
-                <Card badge={String(idx + 1).padStart(2, '0')} title={ind.name} description={ind.note} linkTo="/industries" linkLabel={is.cardLinkLabel} />
-              </Reveal>
-            ))}
-          </div>
-          {is.buttonLabel && (
-            <div style={{ marginTop: '2.25rem' }}>
-              <SmartLink to="/industries" className="btn btn--outline">{fill(is.buttonLabel, { count: industries.length })}</SmartLink>
+          <SectionTitle
+            eyebrow={h.clientsSection?.eyebrow || 'Our Work'}
+            title={h.clientsSection?.title || 'Our Clients'}
+            intro={h.clientsSection?.intro}
+          />
+          {clients.length > 0 && (
+            <div className="home-clients__grid">
+              {clients.map((client, i) => (
+                <Reveal key={client.name + i} delay={i * 60}>
+                  <article className="home-clients__card">
+                    {client.logoUrl && <img src={client.logoUrl} alt={client.name + ' logo'} loading="lazy" />}
+                    <h3>{client.name}</h3>
+                    {client.sector && <p className="caption">{client.sector}</p>}
+                    {client.feedback && (
+                      <blockquote>“{client.feedback}”</blockquote>
+                    )}
+                    {client.feedback && client.reviewer && <p className="home-clients__credit">— {client.reviewer}</p>}
+                  </article>
+                </Reveal>
+              ))}
             </div>
           )}
-        </div>
-      </section>
-
-      <DoodleDivider />
-
-      {/* Beyond the lab */}
-      <section className="section">
-        <div className="container">
-          <SectionTitle eyebrow={h.beyondSection.eyebrow} title={h.beyondSection.title} intro={h.beyondSection.intro} />
-          <div className="grid-3">
-            {h.beyondCards.map((b, idx) => (
-              <Reveal key={idx} delay={idx * 80}>
-                <Card badge={b.badge} icon={b.icon} title={b.title} description={b.description} linkTo={b.to} linkLabel={b.linkLabel} />
-              </Reveal>
-            ))}
+          <div className="home-clients__cta">
+            <p>{clients.length ? 'Your product could be next.' : h.clientsSection?.empty || 'Verified client stories will be added here.'}</p>
+            <SmartLink to={h.clientsSection?.ctaTo || '/contact'} className="btn btn--primary">{h.clientsSection?.ctaLabel || 'Discuss a Project'}</SmartLink>
           </div>
         </div>
       </section>
 
-      {/* Insights */}
-      <section className="section section--tint">
-        <div className="container">
-          <SectionTitle eyebrow={ins.eyebrow} title={ins.title} intro={ins.intro} />
-          <div className="grid-3">
-            {articles.slice(0, Number(ins.featuredCount) || 3).map((article, idx) => (
-              <Reveal key={article.slug || idx} delay={idx * 70}>
-                <Card badge={article.category} title={article.title} description={article.dek} linkTo={`/insights/${article.slug}`} linkLabel={ins.cardLinkLabel} />
-              </Reveal>
-            ))}
+      {h.teamSection?.show && team.length > 0 && (
+        <section className="section section--tint home-team">
+          <div className="container">
+            <SectionTitle eyebrow={h.teamSection.eyebrow} title={h.teamSection.title} intro={h.teamSection.intro} />
+            <div className="home-clients__grid">
+              {team.map((person, i) => (
+                <article className="home-clients__card" key={person.name + i}>
+                  {person.photoUrl && <img src={person.photoUrl} alt={person.name} loading="lazy" />}
+                  <h3>{person.name}</h3>
+                  {person.role && <p>{person.role}</p>}
+                  {person.bio && <p>{person.bio}</p>}
+                </article>
+              ))}
+            </div>
           </div>
-          <div style={{ marginTop: '2.5rem', display: 'flex', flexWrap: 'wrap', gap: '1rem' }}>
-            {h.bottomButtons.map((b, i) => (
-              <SmartLink key={i} to={b.to} className={`btn ${b.style === 'primary' ? 'btn--primary' : 'btn--outline'}`}>{b.label}</SmartLink>
-            ))}
+        </section>
+      )}
+
+      <section className="section home-next">
+        <div className="container home-next__inner">
+          <div>
+            <p className="eyebrow">Ready to Build?</p>
+            <h2>Tell Us What You're Creating.</h2>
+            <p>We'll help identify the right next step, from concept to production.</p>
           </div>
+          <SmartLink to="/contact" className="btn btn--primary">Start a Project →</SmartLink>
         </div>
       </section>
     </>
