@@ -3,7 +3,8 @@ import Hero from '../components/Hero';
 import SectionTitle from '../components/SectionTitle';
 import Reveal from '../components/Reveal';
 import SmartLink from '../components/SmartLink';
-import { CountUp } from '../components/fx';
+import { CountUp, tiltHandlers } from '../components/fx';
+import { SketchIcon } from '../components/SketchIcons';
 import { useContent, getArticles } from '../content/store';
 
 export default function Home() {
@@ -48,11 +49,14 @@ export default function Home() {
           <div className="home-focus__grid">
             {h.pillars.map((pillar, i) => (
               <Reveal key={pillar.n || i} delay={i * 60}>
-                <SmartLink to={pillar.to} className="home-focus__item">
-                  <span className="home-focus__number">{pillar.n || String(i + 1).padStart(2, '0')}</span>
+                <SmartLink to={pillar.to} className="sketch-card home-focus__item" {...tiltHandlers()}>
+                  <div className="sketch-card__top">
+                    <span className="sketch-card__badge">{pillar.n || String(i + 1).padStart(2, '0')}</span>
+                    {pillar.icon && <SketchIcon name={pillar.icon} size={42} />}
+                  </div>
                   <h3>{pillar.title}</h3>
                   <p>{pillar.description}</p>
-                  <span className="home-focus__link">Explore discipline <span aria-hidden="true">↗</span></span>
+                  <span className="text-link home-focus__link">Explore discipline <span aria-hidden="true">↗</span></span>
                 </SmartLink>
               </Reveal>
             ))}
@@ -74,7 +78,8 @@ export default function Home() {
                 <button
                   type="button"
                   key={idx}
-                  className={`home-roadmap__step ${selectedStage === idx ? 'is-active' : ''}`}
+                  className={`sketch-card home-roadmap__step ${selectedStage === idx ? 'is-active' : ''}`}
+                  {...tiltHandlers()}
                   onClick={() => setSelectedStage(idx)}
                   aria-pressed={selectedStage === idx}
                 >
@@ -84,7 +89,7 @@ export default function Home() {
               ))}
             </div>
             {active && (
-              <div className="home-roadmap__detail" aria-live="polite">
+              <div className="sketch-card home-roadmap__detail" {...tiltHandlers()} aria-live="polite">
                 <div>
                   <p className="eyebrow">Stage {String(selectedStage + 1).padStart(2, '0')}</p>
                   <h3>{active.title}</h3>
@@ -112,7 +117,7 @@ export default function Home() {
             <div className="home-clients__grid">
               {clients.map((client, i) => (
                 <Reveal key={client.name + i} delay={i * 60}>
-                  <article className="home-clients__card">
+                  <article className="sketch-card home-clients__card" {...tiltHandlers()}>
                     {client.logoUrl && <img src={client.logoUrl} alt={client.name + ' logo'} loading="lazy" />}
                     <h3>{client.name}</h3>
                     {client.sector && <p className="caption">{client.sector}</p>}
@@ -138,7 +143,7 @@ export default function Home() {
             <SectionTitle eyebrow={h.teamSection.eyebrow} title={h.teamSection.title} intro={h.teamSection.intro} />
             <div className="home-clients__grid">
               {team.map((person, i) => (
-                <article className="home-clients__card" key={person.name + i}>
+                <article className="sketch-card home-clients__card" {...tiltHandlers()} key={person.name + i}>
                   {person.photoUrl && <img src={person.photoUrl} alt={person.name} loading="lazy" />}
                   <h3>{person.name}</h3>
                   {person.role && <p>{person.role}</p>}
