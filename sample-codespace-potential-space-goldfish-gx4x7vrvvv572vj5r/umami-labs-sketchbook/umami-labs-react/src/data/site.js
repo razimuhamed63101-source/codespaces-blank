@@ -27,7 +27,7 @@ export const site = {
 
 export const primaryNav = [
   { label: "Services", href: "/services", mega: true },
-  { label: "Our Approach", href: "/approach" },
+  { label: "Approach & Journey", href: "/approach" },
   { label: "Industries", href: "/industries" },
   { label: "Manufacturing", href: "/manufacturing" },
   { label: "Insights", href: "/insights" },
@@ -36,8 +36,7 @@ export const primaryNav = [
 
 export const footerNav = [
   { label: "Services", href: "/services" },
-  { label: "Our Approach", href: "/approach" },
-  { label: "Formulation to Shelf", href: "/journey" },
+  { label: "Approach & Journey", href: "/approach" },
   { label: "Industries", href: "/industries" },
   { label: "Manufacturing", href: "/manufacturing" },
   { label: "Marketing", href: "/marketing" },
