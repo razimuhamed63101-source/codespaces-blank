@@ -16,7 +16,7 @@ function useInView(threshold = 0.2) {
 
 /** Letters rise into place one by one. `start` offsets the delay so several SplitTexts chain. */
 export function SplitText({ text, start = 0, step = 28 }) {
-  const words = text.split(' ');
+  const words = String(text || '').trim().split(/\s+/);
   let i = start;
   return (
     <span className="split" aria-label={text}>
@@ -25,7 +25,6 @@ export function SplitText({ text, start = 0, step = 28 }) {
           {[...w].map((c, ci) => (
             <span className="split__char" style={{ '--d': `${(i++) * step}ms` }} key={ci}>{c}</span>
           ))}
-          {'\u00A0'}
         </span>
       ))}
     </span>
@@ -37,8 +36,8 @@ export function BlurText({ text, step = 70 }) {
   const [ref, seen] = useInView(0.3);
   return (
     <span ref={ref} className={`blurtext ${seen ? 'is-in' : ''}`} aria-label={text}>
-      {text.split(' ').map((w, i) => (
-        <span aria-hidden="true" key={i} style={{ '--d': `${i * step}ms` }}>{w}{' '}</span>
+      {String(text || '').trim().split(/\s+/).map((w, i) => (
+        <span aria-hidden="true" key={i} style={{ '--d': `${i * step}ms` }}>{w}</span>
       ))}
     </span>
   );
