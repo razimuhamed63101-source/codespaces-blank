@@ -332,3 +332,38 @@
     gap: 2rem;
   }
 }
+
+
+/* Mobile-only heading alignment: gaps belong between flex items, never at
+   the start of wrapped lines. Keep desktop styles and animation keyframes. */
+@media (max-width: 768px) {
+  .page-header__inner > :first-child { min-width: 0; }
+  .page-header__title { max-width: 100%; text-align: start; line-height: 1.12; }
+  .section-title__heading { text-align: start; line-height: 1.15; }
+  .page-header__title > .split,
+  .section-title__heading > .blurtext {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    align-items: baseline;
+    column-gap: .24em;
+    row-gap: 0;
+    max-width: 100%;
+  }
+  .page-header__title .split__word,
+  .section-title__heading .blurtext > span {
+    margin-inline-start: 0;
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .page-header { padding-block: 3rem 2.75rem; }
+  .page-header__inner { gap: 1.35rem; }
+  .page-header__title + .section-title__underline,
+  .section-title__heading + .section-title__underline {
+    margin-top: .5rem;
+    height: 12px;
+  }
+  .page-header__intro { margin-top: .8rem; }
+  .section-title__intro { margin-top: .8rem; }
+}
