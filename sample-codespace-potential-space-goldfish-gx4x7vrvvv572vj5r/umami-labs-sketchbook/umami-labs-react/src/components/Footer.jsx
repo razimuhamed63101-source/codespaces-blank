@@ -39,6 +39,10 @@ export default function Footer() {
 
         <div className="footer__bottom">
           <span>© {new Date().getFullYear()} {site.legalName}. {site.tagline}</span>
+          <a href="https://lumiodigital.store/" style={{ color: 'var(--ink-muted)' }}>
+            Crafted by<br />
+            <span style={{ color: 'var(--ink)', borderBottom: '1px solid var(--border-ink)' }}>Lumio Digital</span>
+          </a>
           <div style={{ display: 'flex', gap: '1.25rem', flexWrap: 'wrap' }}>
             {(site.footerLegal || []).map((l, i) => (
               <SmartLink key={i} to={l.to}>{l.label}</SmartLink>
