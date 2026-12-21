@@ -396,3 +396,8 @@ p {
 
 .theme-toggle:hover { background: var(--accent-tint); }
 .theme-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+[data-theme="dark"] .jar-canvas {
+  -webkit-mask-image: linear-gradient(black var(--jar-fade, 94%), transparent 100%);
+  mask-image: linear-gradient(black var(--jar-fade, 94%), transparent 100%);
+}

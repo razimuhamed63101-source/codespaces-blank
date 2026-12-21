@@ -19,18 +19,44 @@ export default function JarScroll({ trackRef, onProgress }) {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let target = 0, current = 0, raf = 0, shown = -1, last = performance.now();
 
+    const root = document.documentElement;
+    const mask = new Image();
+    const dark = () => root.dataset.theme === 'dark';
+
     const draw = (f) => {
       // use the closest frame that has already loaded, so scrubbing never shows a blank
       for (let k = 0; k < FRAMES; k++) {
         for (const i of [f - k, f + k]) {
           const im = imgs[i];
           if (im && im.complete && im.naturalWidth) {
-            if (i !== shown) { ctx.clearRect(0, 0, W, H); ctx.drawImage(im, 0, 0, W, H); shown = i; }
+            if (i === shown) return;
+            ctx.clearRect(0, 0, W, H);
+            if (dark() && !mask.complete) return;
+            ctx.drawImage(im, 0, 0, W, H);
+            if (dark() && mask.naturalWidth) {
+              // The atlas contains one silhouette per frame, ten across.
+              const x = (i % 10) * 320;
+              const y = Math.floor(i / 10) * 309;
+              ctx.globalCompositeOperation = 'destination-in';
+              ctx.drawImage(mask, x, y, 320, 309, 0, 0, W, H);
+              ctx.globalCompositeOperation = 'source-over';
+            }
+            canvas.style.setProperty('--jar-fade', Math.max(88, 94 - i / 6) + '%');
+            shown = i;
             return;
           }
         }
       }
     };
+
+    const redraw = () => {
+      shown = -1;
+      draw(Math.round(current));
+    };
+    mask.onload = mask.onerror = redraw;
+    mask.src = `${import.meta.env.BASE_URL}frames/jar-mask.webp`;
+    const themeObserver = new MutationObserver(redraw);
+    themeObserver.observe(root, { attributes: true, attributeFilter: ['data-theme'] });
 
     const progress = () => {
       const el = trackRef.current;
@@ -62,7 +88,13 @@ export default function JarScroll({ trackRef, onProgress }) {
     wake();
     window.addEventListener('scroll', wake, { passive: true });
     window.addEventListener('resize', wake);
-    return () => { cancelAnimationFrame(raf); window.removeEventListener('scroll', wake); window.removeEventListener('resize', wake); };
+    return () => {
+      themeObserver.disconnect();
+      mask.onload = mask.onerror = null;
+      cancelAnimationFrame(raf);
+      window.removeEventListener('scroll', wake);
+      window.removeEventListener('resize', wake);
+    };
   }, [trackRef, onProgress]);
 
   return (
