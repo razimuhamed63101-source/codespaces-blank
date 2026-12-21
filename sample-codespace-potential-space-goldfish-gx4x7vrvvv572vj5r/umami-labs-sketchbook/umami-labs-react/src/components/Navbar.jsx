@@ -6,6 +6,17 @@ import { useContent } from '../content/store';
 export default function Navbar() {
   const c = useContent();
   const NAV_ITEMS = c.site.nav.filter(item => item.to !== '/journey').map(item => item.to === '/approach' ? { ...item, label: 'Our Process' } : item);
+  const [dark, setDark] = useState(() => document.documentElement.dataset.theme === 'dark');
+
+  function toggleTheme() {
+    const next = dark ? 'light' : 'dark';
+    document.documentElement.dataset.theme = next;
+    setDark(next === 'dark');
+    try {
+      localStorage.setItem('umami-theme', next);
+    } catch { /* Keep the selection for this visit. */ }
+  }
+
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   useEffect(() => {
@@ -35,6 +46,15 @@ export default function Navbar() {
         </nav>
 
         <div className="navbar__actions">
+          <button type="button" className="theme-toggle" aria-label="Dark mode"
+            aria-pressed={dark} title={dark ? 'Switch to light mode' : 'Switch to dark mode'}
+            onClick={toggleTheme}>
+            <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24"
+              fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+              {dark ? <><circle cx="12" cy="12" r="4" /><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5" /></>
+                : <path d="M20.5 14A8.6 8.6 0 0 1 10 3.5 8.7 8.7 0 1 0 20.5 14Z" />}
+            </svg>
+          </button>
           <Link to="/contact" className="btn btn--primary navbar__desktop-cta">
             {c.site.navCtaLabel}
           </Link>

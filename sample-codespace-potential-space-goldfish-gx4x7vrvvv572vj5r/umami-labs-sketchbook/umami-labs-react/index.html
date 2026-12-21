@@ -3,6 +3,13 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      try {
+        if (localStorage.getItem('umami-theme') === 'dark') {
+          document.documentElement.dataset.theme = 'dark';
+        }
+      } catch { /* Storage is optional. */ }
+    </script>
     <title>The Umami Labs — Food Product Development, Compliance &amp; Manufacturing Consultancy</title>
     <meta
       name="description"

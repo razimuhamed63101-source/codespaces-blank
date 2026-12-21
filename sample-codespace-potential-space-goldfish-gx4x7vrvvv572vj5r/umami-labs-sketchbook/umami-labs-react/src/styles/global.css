@@ -349,3 +349,50 @@ p {
 .split__word + .split__word, .blurtext > span + span { margin-inline-start: .30em; }
 .split__word, .blurtext > span { white-space: nowrap; }
 .hero__accent-word { margin-inline: .08em; }
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg-paper: #171b15;
+  --bg-surface: #232920;
+  --bg-tint: #1e241c;
+  --ink: #f2f2e6;
+  --ink-muted: #c4ccba;
+  --ink-soft: #a2ae98;
+  --accent: #b0d887;
+  --accent-2: #efb673;
+  --wash: #435c34;
+  --accent-tint: rgba(176, 216, 135, .12);
+  --border-ink: rgba(221, 234, 207, .32);
+  --border-strong: #cad3c0;
+}
+
+[data-theme="dark"] body {
+  background-image: radial-gradient(rgba(214, 228, 197, .08) 1px, transparent 1px);
+}
+
+[data-theme="dark"] .navbar {
+  background: rgba(23, 27, 21, .94);
+}
+
+[data-theme="dark"] :is(.navbar__brand img, .footer__brand-mark) {
+  background-color: #f6f4f0;
+  border-radius: 3px;
+  box-shadow: 0 0 0 4px #f6f4f0;
+}
+
+.theme-toggle {
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 40px;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 1px solid var(--border-ink);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.theme-toggle:hover { background: var(--accent-tint); }
+.theme-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
